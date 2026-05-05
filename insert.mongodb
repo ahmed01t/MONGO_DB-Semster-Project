@@ -1,0 +1,181 @@
+//  INSERT DATA
+use('libraryDB');
+
+// Collection 1: books
+db.books.insertMany([
+  {
+    book_id: "B001",
+    title: "The Great Gatsby",
+    author: "F. Scott Fitzgerald",
+    genre: "Classic Fiction",
+    price: 299,
+    available_copies: 3,
+    total_copies: 5,
+    published_year: 1925
+  },
+  {
+    book_id: "B002",
+    title: "To Kill a Mockingbird",
+    author: "Harper Lee",
+    genre: "Drama",
+    price: 349,
+    available_copies: 2,
+    total_copies: 4,
+    published_year: 1960
+  },
+  {
+    book_id: "B003",
+    title: "Introduction to Algorithms",
+    author: "Thomas H. Cormen",
+    genre: "Computer Science",
+    price: 899,
+    available_copies: 4,
+    total_copies: 6,
+    published_year: 2009
+  },
+  {
+    book_id: "B004",
+    title: "Database System Concepts",
+    author: "Abraham Silberschatz",
+    genre: "Computer Science",
+    price: 799,
+    available_copies: 0,
+    total_copies: 3,
+    published_year: 2019
+  },
+  {
+    book_id: "B005",
+    title: "Harry Potter and the Philosopher's Stone",
+    author: "J.K. Rowling",
+    genre: "Fantasy",
+    price: 399,
+    available_copies: 5,
+    total_copies: 7,
+    published_year: 1997
+  },
+  {
+    book_id: "B006",
+    title: "Clean Code",
+    author: "Robert C. Martin",
+    genre: "Computer Science",
+    price: 650,
+    available_copies: 2,
+    total_copies: 3,
+    published_year: 2008
+  }
+]);
+
+
+//  Collection 2: members
+db.members.insertMany([
+  {
+    member_id: "M001",
+    name: "Aarav Sharma",
+    email: "aarav.sharma@email.com",
+    phone: "9876543210",
+    membership_type: "Student",
+    join_date: new Date("2023-06-01"),
+    is_active: true
+  },
+  {
+    member_id: "M002",
+    name: "Priya Mehta",
+    email: "priya.mehta@email.com",
+    phone: "9812345678",
+    membership_type: "Faculty",
+    join_date: new Date("2022-08-15"),
+    is_active: true
+  },
+  {
+    member_id: "M003",
+    name: "Rohit Verma",
+    email: "rohit.verma@email.com",
+    phone: "9988776655",
+    membership_type: "Student",
+    join_date: new Date("2024-01-10"),
+    is_active: true
+  },
+  {
+    member_id: "M004",
+    name: "Sneha Patil",
+    email: "sneha.patil@email.com",
+    phone: "9001122334",
+    membership_type: "Student",
+    join_date: new Date("2023-11-20"),
+    is_active: false
+  },
+  {
+    member_id: "M005",
+    name: "Kiran Nair",
+    email: "kiran.nair@email.com",
+    phone: "9345678900",
+    membership_type: "Faculty",
+    join_date: new Date("2021-03-05"),
+    is_active: true
+  }
+]);
+
+
+// Collection 3: borrow_records
+db.borrow_records.insertMany([
+  {
+    record_id: "R001",
+    member_id: "M001",
+    book_id: "B001",
+    borrow_date: new Date("2024-04-01"),
+    due_date: new Date("2024-04-15"),
+    return_date: new Date("2024-04-13"),
+    fine: 0,
+    status: "Returned"
+  },
+  {
+    record_id: "R002",
+    member_id: "M002",
+    book_id: "B003",
+    borrow_date: new Date("2024-04-10"),
+    due_date: new Date("2024-04-24"),
+    return_date: null,
+    fine: 0,
+    status: "Borrowed"
+  },
+  {
+    record_id: "R003",
+    member_id: "M003",
+    book_id: "B004",
+    borrow_date: new Date("2024-03-20"),
+    due_date: new Date("2024-04-03"),
+    return_date: new Date("2024-04-10"),
+    fine: 35,
+    status: "Returned"
+  },
+  {
+    record_id: "R004",
+    member_id: "M001",
+    book_id: "B005",
+    borrow_date: new Date("2024-04-15"),
+    due_date: new Date("2024-04-29"),
+    return_date: null,
+    fine: 0,
+    status: "Borrowed"
+  },
+  {
+    record_id: "R005",
+    member_id: "M005",
+    book_id: "B002",
+    borrow_date: new Date("2024-04-05"),
+    due_date: new Date("2024-04-19"),
+    return_date: null,
+    fine: 0,
+    status: "Borrowed"
+  },
+  {
+    record_id: "R006",
+    member_id: "M003",
+    book_id: "B006",
+    borrow_date: new Date("2024-03-01"),
+    due_date: new Date("2024-03-15"),
+    return_date: new Date("2024-03-20"),
+    fine: 25,
+    status: "Returned"
+  }
+]);

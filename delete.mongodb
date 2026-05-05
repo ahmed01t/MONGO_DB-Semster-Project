@@ -1,0 +1,12 @@
+
+//    DELETE QUERIES 
+use('libraryDB');
+
+// Delete 1: Delete a single borrow record
+db.borrow_records.deleteOne({ record_id: "R001" });
+
+// Delete 2: Delete all inactive members
+db.members.deleteMany({ is_active: false });
+
+// Delete 3: Delete a book that has no copies available
+db.books.deleteOne({ book_id: "B004", available_copies: 0 });

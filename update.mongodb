@@ -1,0 +1,32 @@
+
+use('libraryDB');
+
+// Update 1: Reduce available copies when a book is borrowed
+db.books.updateOne(
+  { book_id: "B005" },
+  { $inc: { available_copies: -1 } }
+);
+
+// Update 2: Mark a member as inactive
+db.members.updateOne(
+  { member_id: "M004" },
+  { $set: { is_active: false } }
+);
+
+// Update 3: Return a book — set return date, fine and status
+db.borrow_records.updateOne(
+  { record_id: "R002" },
+  {
+    $set: {
+      return_date: new Date("2024-04-28"),
+      fine: 20,
+      status: "Returned"
+    }
+  }
+);
+
+// Update 4: Increase price of ALL Computer Science books by 50
+db.books.updateMany(
+  { genre: "Computer Science" },
+  { $inc: { price: 50 } }
+);

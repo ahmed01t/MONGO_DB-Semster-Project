@@ -1,0 +1,6 @@
+use('libraryDB');
+
+// Delete all data from all 3 collections
+db.books.deleteMany({});
+db.members.deleteMany({});
+db.borrow_records.deleteMany({});

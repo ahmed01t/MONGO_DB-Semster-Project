@@ -1,0 +1,34 @@
+// Query 2: Find ALL members
+db.members.find();
+
+// Query 3: Find all ACTIVE members
+db.members.find({ is_active: true });
+
+// Query 4: Find a specific book by book_id
+db.books.find({ book_id: "B003" });
+
+// Query 5: Find all currently BORROWED records
+db.borrow_records.find({ status: "Borrowed" });
+
+// Query 6: Find books that are available (copies > 0)
+db.books.find({ available_copies: { $gt: 0 } });
+
+// Query 7: Find all Student members sorted by name
+db.members.find(
+  { membership_type: "Student" }
+).sort({ name: 1 });
+
+// Query 8: Find books priced below 500, sorted low to high
+db.books.find(
+  { price: { $lt: 500 } }
+).sort({ price: 1 });
+
+// Query 9: Find Computer Science books sorted by newest year
+db.books.find(
+  { genre: "Computer Science" }
+).sort({ published_year: -1 });
+
+// Query 10: Find borrow records with fine greater than 0
+db.borrow_records.find(
+  { fine: { $gt: 0 } }
+).sort({ fine: -1 });
